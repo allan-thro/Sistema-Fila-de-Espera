@@ -1,5 +1,6 @@
 package com.pwzt.fila.espera.infrastruct.config;
 
+import com.pwzt.fila.espera.infrastruct.enumerator.Category;
 import org.springframework.amqp.core.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,21 +16,21 @@ public class RabitConfig {
 
     @Bean
     public Queue surgeryQueue(){
-        return QueueBuilder.durable("queue.surgery")
+        return QueueBuilder.durable(Category.SURGERY.getQueueName())
                 .withArgument("x-max-priority", 10)
                 .build();
     }
 
     @Bean
     public Queue emergencyQueue(){
-        return QueueBuilder.durable("queue.emergency")
+        return QueueBuilder.durable(Category.EMERGENCY.getQueueName())
                 .withArgument("x-max-priority", 10)
                 .build();
     }
 
     @Bean
     public Queue consultationQueue(){
-        return QueueBuilder.durable("queue.consultation")
+        return QueueBuilder.durable(Category.CONSULTATION.getQueueName())
                 .withArgument("x-max-priority", 10)
                 .build();
     }
