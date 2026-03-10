@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum Status {
 
-    WAINTNIG("esperando"),
+    WAITINIG("esperando"),
     ATTENDED("atendido"),
     CANCELED("cancelado");
 

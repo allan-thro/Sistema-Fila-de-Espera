@@ -20,7 +20,7 @@ public enum Category {
     }
 
     @JsonValue
-    public String getcategory(){
+    public String getCategory(){
         return category;
     }
 
