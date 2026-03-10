@@ -39,21 +39,21 @@ public class RabitConfig {
     public Binding surgeryBinding(TopicExchange serviceExchange, Queue surgeryQueue){
         return BindingBuilder.bind(surgeryQueue)
                 .to(serviceExchange)
-                .with("service.surgery");
+                .with(Category.SURGERY.getRoutingKey());
     }
 
     @Bean
     public Binding emergencyBinding(TopicExchange serviceExchange, Queue emergencyQueue){
         return BindingBuilder.bind(emergencyQueue)
                 .to(serviceExchange)
-                .with("service.emergency");
+                .with(Category.EMERGENCY.getRoutingKey());
     }
 
     @Bean
     public Binding consultationBinding(TopicExchange serviceExchange, Queue consultationQueue){
         return BindingBuilder.bind(consultationQueue)
                 .to(serviceExchange)
-                .with("service.consultation");
+                .with(Category.CONSULTATION.getRoutingKey());
     }
 
 }
