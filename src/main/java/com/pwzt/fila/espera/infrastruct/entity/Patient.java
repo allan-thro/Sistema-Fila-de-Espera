@@ -7,11 +7,17 @@ import com.pwzt.fila.espera.infrastruct.enumerator.Status;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
-@Table(name = "patients")
 @Entity
+@Table(name = "patients", indexes = {
+        @Index(name = "active_queue", columnList = "category, status")
+})
+
+@Setter
 @Getter
 
 public class Patient {
@@ -34,12 +40,18 @@ public class Patient {
     @NotNull @Enumerated(EnumType.STRING)
     private Status status;
 
+    @NotNull
+    private LocalDateTime timestampIn;
+
+    private LocalDateTime timestampOut = null;
+
     public Patient(RequestInsertPatientDTO patientDTO){
+        this.timestampIn = LocalDateTime.now();
         this.category = patientDTO.category();
         this.priority = patientDTO.priority();
         this.email = patientDTO.email();
         this.name = patientDTO.name();
-        this.status = Status.WAINTNIG;
+        this.status = Status.WAITINIG;
     }
 
 }
