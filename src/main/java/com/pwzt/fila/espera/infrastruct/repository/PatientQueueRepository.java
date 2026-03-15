@@ -11,4 +11,5 @@ import java.util.UUID;
 
 public interface PatientQueueRepository extends JpaRepository<PatientQueue, UUID> {
     PatientQueue findByCategory(Category category);
+    boolean existsByCategory(Category category);
 }

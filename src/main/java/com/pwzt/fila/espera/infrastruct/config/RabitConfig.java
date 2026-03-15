@@ -2,6 +2,11 @@ package com.pwzt.fila.espera.infrastruct.config;
 
 import com.pwzt.fila.espera.infrastruct.enumerator.Category;
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -54,6 +59,23 @@ public class RabitConfig {
         return BindingBuilder.bind(consultationQueue)
                 .to(serviceExchange)
                 .with(Category.CONSULTATION.getRoutingKey());
+    }
+
+    @Bean
+    public MessageConverter jsonMessageConverter() {
+        return new JacksonJsonMessageConverter();
+    }
+
+    @Bean
+    public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
+        return new RabbitAdmin(connectionFactory);
+    }
+
+    @Bean
+    public ApplicationRunner initializeQueues(RabbitAdmin rabbitAdmin) {
+        return args -> {
+            rabbitAdmin.initialize(); // Força a declaração de todos os Beans de Queue, Exchange e Binding
+        };
     }
 
 }

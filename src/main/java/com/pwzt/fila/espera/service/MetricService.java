@@ -23,8 +23,11 @@ public class MetricService {
         List<Patient> patientList = patientRepository.listWaitingPatientByCategory(patient.getCategory());
         long pos = 0;
 
+        System.out.println(patientList);
+        System.out.println("teste");
         for(Patient p : patientList){
             if(p.getId().equals(patient.getId())) continue;
+            System.out.println(p);
 
             if(p.getPriority().getValue() > patient.getPriority().getValue()) pos++;
             else if(p.getPriority().getValue() == patient.getPriority().getValue()
@@ -38,7 +41,9 @@ public class MetricService {
 
     public long getAvaregeWaitingTime(Category category){
         PatientQueue queue = queueRepository.findByCategory(category);
-        return queue.getTotalAttended() / queue.getTotalWaitingTime();
+
+        if(queue.getTotalAttended() == 0) return 0;
+        return  queue.getTotalWaitingTime() / queue.getTotalAttended();
     }
 
     public long getTotalAttended(Category category){
