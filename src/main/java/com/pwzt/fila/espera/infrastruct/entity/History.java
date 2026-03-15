@@ -5,6 +5,7 @@ import com.pwzt.fila.espera.infrastruct.enumerator.Status;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @Table(name = "history")
 @Entity
 
+@NoArgsConstructor
 @Setter
 @Getter
 

@@ -7,6 +7,7 @@ import com.pwzt.fila.espera.infrastruct.enumerator.Status;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.util.UUID;
         @Index(name = "active_queue", columnList = "category, status")
 })
 
+@NoArgsConstructor
 @Setter
 @Getter
 
@@ -51,7 +53,7 @@ public class Patient {
         this.priority = patientDTO.priority();
         this.email = patientDTO.email();
         this.name = patientDTO.name();
-        this.status = Status.WAITINIG;
+        this.status = Status.WAITING;
     }
 
 }
